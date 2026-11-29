@@ -32,6 +32,39 @@ q_learning_lab
 - 행동 변화: 마감 임박 상황에서도 당황하지 않고 최적 경로(Shortest Recipe Path)를 선택하여 `Expired` 발생 건수를 0.37개로 축소시킴.
 
 q_learning_2
+🍕 Stage 2: Queue Expansion & State Abstraction Results
+
+1. Experimental Setup & Metrics
+- Environment: Menu 2종, Ingredients 3종, Order Queue 4개, Action Space 5개
+- Original State Space: 약 54,120,000 개 (Curse of Dimensionality 발생)
+- Deadline Parameter: `min_deadline=8, max_deadline=18` (기존 6~16에서 확장)
+- Total Training Episodes: 300,000 회
+- Final Performance:
+  - Order Completion Rate: 81.85% (Average Served Orders: 3.27 / 4.0)
+  - Average Expired Orders: 0.73 개 (물리적 타임아웃 최소화)
+  - Average Wrong Serves (오답 서빙): 0.01 건 (사실상 0% 수렴)
+  - Average Return: 56.81
+  - Visited States: 9,369 개 (165,888개 압축 공간 중 실효 상태 100% 방문 수렴)
+
+---
+
+ 2. Agent Behavior Transition & Key Factors
+
+ 1) State Abstraction을 통한 5,412만 개 상태 공간 압축
+- Problem: 주문 수가 4개로 늘어나며 이산 상태 공간이 폭발, Tabular Q-Learning의 Q-Table 업데이트가 불가능해지는 상태 공간 폭증 현상 발생.
+- Solution: 마감 시간을 4단계 범주(`0:완료/없음`, `1:긴급(1~2)`, `2:적정(3~5)`, `3:여유(6+)`)로 Binning하는 `AbstractedPizzaEnv` 구현.
+- Result & Agent Behavior: 상태 공간이 165,888개로 축소되었으며, 실제 유효 탐색 상태 수 9,369개에 완전히 수렴함. 에이전트가 상태 팽창으로 인한 방황을 멈추고 각 상태에 대응하는 최적 Action을 명확히 학습함.
+
+ 2) Deadline Window 확장 (`8~18 스텝`)을 통한 물리적 병목 해소
+- Problem: 4개 주문 연쇄 서빙 시 필요한 최소 스텝(12스텝 이상)에 비해 기존 마감 시간(`6~16`)이 너무 빡빡하여 에이전트가 최적 조리를 수행하더라도 4번째 주문이 물리적으로 만료됨.
+- Solution: 마감시간 범위를 `8~18 스텝`으로 2스텝 확장하여 스페셜 연쇄 조리의 시간적 유휴(Feasible Window) 확보.
+- Result: `Expired` 건수가 급감하면서 Order Completion Rate가 50%대 정체에서 81.85%로 대폭 반등함.
+
+ 3) Epsilon Decay & Reward Balancing
+- Multi-stage Epsilon Decay (18만~26만 에피소드 구간 `eps=0.02` 유보)를 도입하여 4개 대기열 조합 중 발생 빈도가 적은 희소 상태 탐색을 보장.
+- 서빙 성공 보상(`+35.0`)과 유효 재료 보상(`+1.5`)이 맞물려 오답 서빙(Wrong Serves)이 0.01건으로 소멸함.
+
+---
 
 q_learning_3
 
