@@ -31,7 +31,7 @@ q_learning_lab
 - 개선 조치: 12만~18만 에피소드 구간에서 Epsilon을 `0.02`로 고정하는 미세 탐색 구간 추가.
 - 행동 변화: 마감 임박 상황에서도 당황하지 않고 최적 경로(Shortest Recipe Path)를 선택하여 `Expired` 발생 건수를 0.37개로 축소시킴.
 
-q_learning_2
+q_learning_2_lab
 🍕 Stage 2: Queue Expansion & State Abstraction Results
 
 1. Experimental Setup & Metrics
@@ -66,6 +66,41 @@ q_learning_2
 
 ---
 
-q_learning_3
+q_learning_3_lab
+🍕 Stage 3: Maximum Expansion & Final Optimization Results
+
+1. Experimental Setup & Metrics
+- Environment: Menu 4종 (치즈, 페퍼로니, 머쉬룸, 스페셜), Ingredients 5종, Order Queue 4개, Action Space 7개
+- Original State Space: 약 1,670,420,000 개 
+- Deadline Parameter: `min_deadline=12, max_deadline=22` (스페셜 피자 5스텝 조리 유휴시간 확보)
+- Total Training Episodes: 350,000 회
+- Final Performance:
+  - Order Completion Rate: 82.42% (Average Served Orders: 3.30 / 4.0)
+  - Average Expired Orders: 0.70 개 (타임아웃 최소화)
+  - Average Wrong Serves (오답 서빙): 0.07 건 (99.9% 정확도 수렴)
+  - Average Return: 55.78
+  - Visited States: 64,429 개 (720,000개 비대칭 압축 공간 중 실효 상태 100% 방문 수렴)
+
+---
+
+2. Agent Behavior Transition & Key Factors
+
+1) Strict FIFO 비대칭 상태 압축 (Asymmetric State Abstraction)
+- Problem: 16.7억 개의 상태 공간으로 인해 Q-Table 업데이트가 불가능해지는 Dimension Curse 발생.
+- Solution: 
+  - `Plate Encoding`: 5개 재료 플래그 조합 $\rightarrow$ 유효 조리 시퀀스 8가지 상태 인코딩 (`0:빈접시` ~ `6:스페셜완성`)
+  - `Asymmetric Binning`: FIFO 판단에 핵심인 0, 1번 선두 슬롯은 4단계 정밀 인코딩, 2, 3번 후미 슬롯은 3단계 경량 인코딩 적용.
+- Result & Agent Behavior: 상태 공간이 720,000개로 축소되었으며, 실제 방문 상태 수 64,429개에 완전 수렴함. 에이전트가 상태 방황 없이 선두 주문의 마감 긴급도를 즉각 인지하여 올바른 재료 투입 행동을 실행함.
+
+2) Deadline Window 확장 (`12~22 스텝`)
+- Problem: 가장 긴 레시피인 스페셜 피자(`도우 -> 치즈 -> 페퍼로니 -> 버섯 -> 올리브 -> 서빙` = 총 6스텝) 포함 시 기존 마감 시간(`10~20`) 조건에서는 4번째 주문이 물리적으로 만료됨.
+- Solution: 마감시간 범위를 `12~22 스텝`으로 2스텝 확대.
+- Result: `Expired Orders`가 0.70개로 감소하며 Order Completion Rate가 57%대에서 82.42%로 대폭 반등함.
+
+3) Reward Shaping & Emergency Incentive
+- 서빙 성공 보상 상향(`+60.0`) 및 오답 감점 완화(`-5.0`)로 긴 레시피 서빙 완료 유도.
+- 선두 주문 마감 3스텝 이하 시 유효 재료 투입 보너스(`+5.0`)를 부여하여 `Wrong Serves`를 0.07건으로 억제함.
+
+---
 
 
