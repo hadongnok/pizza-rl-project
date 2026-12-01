@@ -1,4 +1,24 @@
 # pizza_env & Q-Learning Agent
+## 📁 Repository Structure & File Descriptions
+
+```text
+├── docs/
+│   └── meetings/                 # 프로젝트 회의록 및 진행 문서
+├── results_stage1/               # Stage 1 기본 실험 결과 (Q-table .npz, history .csv)
+├── results_stage1_reward_tuned/  # Stage 1 보상 튜닝 모델 최종 결과 (최종 채택)
+├── results_stage2_abstracted/    # Stage 2 상태 압축(State Abstraction) 적용 실험 결과
+├── results_stage2_deadline_tuned/# Stage 2 마감시간 범위 튜닝 모델 결과 
+├── results_stage3/               # Stage 3 파이널 기본 실험 결과
+├── results_stage3_final/         # Stage 3 최종 80%+ 달성 모델 결과
+├── .gitignore                    # Git 추적 제외 설정 파일
+├── README.md                     # 프로젝트 총괄 설명서 (MDP 정밀 정의, 수렴 성과 및 시각화 로그)
+├── pizza_envl.py                 # Stage 1 custom Gymnasium 환경 모듈 (주문 2개, 메뉴 2종)
+├── pizza_envl_2.py               # Stage 2 custom Gymnasium 환경 모듈 (주문 4개, 메뉴 2종)
+├── pizza_envl_3.py               # Stage 3 custom Gymnasium 환경 모듈 (주문 4개, 메뉴 4종/재료 5종)
+├── q_learning_lab.ipynb          # Stage 1 Tabular Q-Learning 학습, 평가 및 실시간 렌더링 노트북
+├── q_learning_2_lab.ipynb        # Stage 2 State Abstraction 래퍼, 학습, 평가 및 렌더링 노트북
+└── q_learning_3_lab.ipynb        # Stage 3 파이널 파이프라인 학습, 성능 평가 및 실시간 렌더링 노트북
+
 1. 알고리즘 주요 특징 및 핵심 설계
 
 q_learning_lab
