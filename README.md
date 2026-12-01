@@ -6,6 +6,26 @@
 
 기본 REINFORCE 알고리즘의 학습 한계를 확인하고, 상태 가치를 추정하는 Value Network를 추가한 REINFORCE with Baseline 알고리즘을 적용하여 학습 성능을 개선하였다.
 
+## Repository Structure
+
+| File | Description |
+|---|---|
+| `01_reinforce.ipynb` | 기본 REINFORCE 알고리즘 구현 및 실험 |
+| `02_1_reinforce_with_baseline.ipynb` | REINFORCE with Baseline 구현 및 단계별 실험 |
+| `02_2_stage1_reinforce_with_baseline_seed_validation.ipynb` | Stage 1 학습 성능 재현성 검증 |
+| `02_2_stage2_reinforce_with_baseline_seed_validation.ipynb` | Stage 2 학습 성능 재현성 검증 |
+| `pizza_shop_env_1.py` | Stage 1 환경 구현 코드 |
+| `pizza_shop_env_2.py` | Stage 2 환경 구현 코드 |
+| `stage1_reinforce_with_baseline_final.ipynb` | Stage 1 최종 모델 및 텍스트 기반 렌더링 |
+| `stage2_reinforce_with_baseline_final.ipynb` | Stage 2 최종 모델 및 텍스트 기반 렌더링 |
+
+### Final Models
+
+- **Stage 1:** `stage1_reinforce_with_baseline_final.ipynb`
+- **Stage 2:** `stage2_reinforce_with_baseline_final.ipynb`
+
+각 최종 모델 노트북에는 환경 구현, 모델 학습, 학습 결과 분석 및 텍스트 기반 렌더링 코드가 포함되어 있다.
+
 ## 2. Algorithm
 
 ### REINFORCE
